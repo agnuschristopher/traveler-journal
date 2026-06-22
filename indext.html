@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic Traveler's Journal</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <link rel="stylesheet" href="stylet.css">
+</head>
+<body>
+
+    <div id="app-container">
+        <div id="map"></div>
+        
+        <input type="text" id="map-search" class="search-overlay" placeholder="🔍 Search any city or place (Press Enter)...">
+        <button id="locate-btn" class="geo-btn">📍 Find My Location</button>
+
+        <aside id="sidebar">
+            <h2>New Journal Entry</h2>
+            
+            <div class="form-group">
+                <label>Selected Location Data</label>
+                <div id="country-badge">Click anywhere on the map to gather region details...</div>
+            </div>
+
+            <div class="form-group">
+                <label>Adventure Title</label>
+                <input type="text" id="journal-title" placeholder="e.g., Cozy café near the river">
+            </div>
+
+            <div class="form-group">
+                <label>Memories & Notes</label>
+                <textarea id="journal-text" rows="4" placeholder="What did you do, see, or eat?"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Attach a Travel Photo</label>
+                <input type="file" id="journal-image" accept="image/*">
+            </div>
+            
+            <div class="form-group" id="image-preview-container">
+                <img id="image-preview" src="" alt="Preview">
+            </div>
+
+            <button class="save-btn" id="save-entry">Save Memory</button>
+            
+            <div class="filter-section">
+                <label>Filter Saved Map Pins</label>
+                <select id="country-filter">
+                    <option value="all">🌍 Show All Saved Memories</option>
+                </select>
+            </div>
+
+            <button class="clear-btn" id="clear-db">🗑️ Clear All Memories</button>
+        </aside>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+            
+    <script src="https://unpkg.com/dexie@3.2.4/dist/dexie.js"></script>
+            
+    <script src="app.js"></script>
+</body>
+</html>
